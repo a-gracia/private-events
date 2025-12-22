@@ -9,7 +9,7 @@ class EventsController < ApplicationController
   def create
     @event = current_user.created_events.build(event_params)
     if @event.save
-      redirect_to user_show_path, notice: "Event created"
+      redirect_to user_path(current_user), notice: "Event created"
     else
       render :new, status: :unprocessable_entity
     end

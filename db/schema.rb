@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_22_024704) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_22_050120) do
+  create_table "event_attendances", force: :cascade do |t|
+    t.integer "attendee_id"
+    t.datetime "created_at", null: false
+    t.integer "event_id"
+    t.datetime "updated_at", null: false
+    t.index ["attendee_id", "event_id"], name: "index_event_attendances_on_attendee_id_and_event_id", unique: true
+    t.index ["attendee_id"], name: "index_event_attendances_on_attendee_id"
+    t.index ["event_id"], name: "index_event_attendances_on_event_id"
+  end
+
   create_table "events", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "creator_id"
@@ -32,5 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_22_024704) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "event_attendances", "events"
+  add_foreign_key "event_attendances", "users", column: "attendee_id"
   add_foreign_key "events", "users", column: "creator_id"
 end
