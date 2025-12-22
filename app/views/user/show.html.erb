@@ -1,0 +1,4 @@
+<h1>My events</h1>
+<% @created_events.each do |event| %>
+<h2><%= link_to event.name, event %></h2>
+<% end %>
