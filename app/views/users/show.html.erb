@@ -1,18 +1,22 @@
-<h1>My events</h1>
-<% @user.created_events.each do |event| %>
-<h2><%= link_to event.name, event %></h2>
-<% end %>
+<h1>User: <%= @user.email %></h1>
+
+<h2>Created events</h2>
+<ul>
+    <% @user.created_events.each do |event| %>
+    <li><%= link_to event.name, event %></li>
+    <% end %>
+</ul>
 
 <h2>Attended events</h2>
 <ul>
     <% @past_events.each do |event| %>
-    <li><%= event.name %> - <%= event.event_date %></li>
+    <li><%= link_to event.name, event %> - <%= event.event_date %></li>
     <% end %>
 </ul>
 
 <h2>Attending events</h2>
 <ul>
     <% @future_events.each do |event| %>
-    <li><%= event.name %> - <%= event.event_date %></li>
+    <li><%= link_to event.name, event %> - <%= event.event_date %></li>
     <% end %>
 </ul>

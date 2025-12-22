@@ -1,1 +1,15 @@
 <h1>Events</h1>
+
+<h2>Past events</h2>
+<ul>
+    <% Event.past.each do |event| %>
+    <li><%= link_to event.name, event %></li>
+    <% end %>
+</ul>
+
+<h2>Upcoming events</h2>
+<ul>
+    <% Event.upcoming.each do |event| %>
+    <li><%= link_to event.name, event %></li>
+    <% end %>
+</ul>
