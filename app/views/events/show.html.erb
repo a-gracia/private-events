@@ -1,8 +1,30 @@
 <h1><%= @event.name %></h1>
 <p>Creator: <%= link_to @event.creator.email, @event.creator %></p>
 <p>Date: <%= @event.event_date.strftime('%d/%m/%Y') %></p>
+<% if @event.creator == current_user %>
+    <%= button_to "Delete event", event_path, method: :delete %>
+    <%= link_to "Edit event", edit_event_path %>
 
+    <% if @event.invite_only? %>
+        <%= button_to "Make public", toggle_visibility_event_url %>
+    <% else %>
+        <%= button_to "Make private", toggle_visibility_event_url %>
+    <% end %>
+
+    <% if @event.invite_only? %>
+        <%= form_with url: event_attendances_path(:event_id => @event.id) do |form| %>
+        <%= form.label :email, "Invite user" %>
+        <%= form.email_field :email %>
+        <%= form.submit "Send invitation" %>
+        <% end %>
+    <% end %>
+<% end %>
+
+<% if @event.attendees.include? current_user%>
+<%= button_to "Remove event", event_attendance_path, method: :delete %>
+<% else %>
 <%= button_to "Attend event", event_attendances_path(:event_id => @event.id) %>
+<% end %>
 
 <h2>Attendees</h2>
 <ul>

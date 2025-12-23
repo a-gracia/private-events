@@ -16,5 +16,12 @@ Rails.application.routes.draw do
   root "events#index"
   resources :users
   resources :events
-  resources :event_attendances, only: [ :create ]
+
+  resources :events do
+    member do
+      post "toggle_visibility"
+    end
+  end
+
+  resources :event_attendances, only: [ :create, :destroy ]
 end

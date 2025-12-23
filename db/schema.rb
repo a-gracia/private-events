@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_22_050120) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_22_194727) do
   create_table "event_attendances", force: :cascade do |t|
     t.integer "attendee_id"
     t.datetime "created_at", null: false
@@ -27,6 +27,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_22_050120) do
     t.datetime "event_date"
     t.string "name"
     t.datetime "updated_at", null: false
+    t.integer "visibility", default: 0
     t.index ["creator_id"], name: "index_events_on_creator_id"
   end
 

@@ -1,9 +1,3 @@
 <h1>New event</h1>
 
-<%= form_with model: @event do |form| %>
-<%= form.label :name %>
-<%= form.text_field :name %>
-<%= form.label :event_date %>
-<%= form.date_field :event_date %>
-<%= form.submit %>
-<% end %>
+<%= render "form" %>
